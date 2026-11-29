@@ -3,8 +3,8 @@ title: ubuntu server setup
 published: 2026-10-01
 description: '眠っていたlaptopにubuntu serverを導入' 
 image: ''
-tags: [tech]
-category: 'blog'
+tags: [ubuntu, server]
+category: 'tech'
 draft: false 
 lang: 'ja'
 ---

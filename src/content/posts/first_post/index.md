@@ -3,8 +3,8 @@ title: terminal horizon
 published: 2025-11-18
 description: 'blog site 作ってみた'
 image: 'enju.jpg'
-tags: [poem, tech]
-category: 'blog'
+tags: [blog, poem]
+category: 'tech'
 draft: false
 lang: 'ja'
 ---

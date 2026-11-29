@@ -3,8 +3,8 @@ title: AWS SAA 受験記
 published: 2026-12-02
 description: 'AWS SAA 受験記'
 image: ''
-tags: ['advent calendar']
-category: 'AWS'
+tags: [AWS, advent calendar]
+category: 'tech'
 draft: true 
 lang: 'ja'
 ---
