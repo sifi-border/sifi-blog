@@ -16,17 +16,12 @@ const args = process.argv.slice(2)
 
 if (args.length === 0) {
   console.error(`Error: No filename argument provided
-Usage: npm run new-post -- <filename>`)
+Usage: npm run new-post -- <dirname>`)
   process.exit(1) // Terminate the script and return error code 1
 }
 
-let fileName = args[0]
-
-// Add .md extension if not present
-const fileExtensionRegex = /\.(md|mdx)$/i
-if (!fileExtensionRegex.test(fileName)) {
-  fileName += ".md"
-}
+// Each post is a directory: <name>/index.md (images go next to it)
+const fileName = path.join(args[0], "index.md")
 
 const targetDir = "./src/content/posts/"
 const fullPath = path.join(targetDir, fileName)
@@ -49,9 +44,15 @@ description: ''
 image: ''
 tags: []
 category: ''
-draft: false 
-lang: ''
+draft: true
+lang: 'ja'
 ---
+
+# はじめに
+
+# 本題
+
+# おわりに
 `
 
 fs.writeFileSync(path.join(targetDir, fileName), content)
