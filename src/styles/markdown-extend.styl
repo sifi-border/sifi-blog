@@ -84,6 +84,15 @@
     margin-right: auto
     max-width: 100%
 
+  // チェス盤はスマホだと狭いので、カードの左右余白(px-6)まで広げる
+  @media (max-width: 767px)
+    iframe[src*="chess.com/emboard"]
+      width: calc(100% + 3rem) !important
+      max-width: none
+      margin-left: -1.5rem
+      margin-right: -1.5rem
+      border-radius: 0
+
 a.card-github
   display: block
   background: var(--license-block-bg)
