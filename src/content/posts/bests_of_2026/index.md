@@ -77,7 +77,7 @@ openingとして
 
 # 音楽
 
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZEVXgIpFDxRlQXlH" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/09a9CjUF8RDC7amZ1iyJ01" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
 上半期は学マス、下半期はイコノイジョイ[^1]の曲を聴いていた。
 
