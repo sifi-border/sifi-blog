@@ -146,7 +146,7 @@ struct Order {
 
 値を持つenumもいけるとのことなので試す。
 
-ここからは公式のサンプルではなく、Claudeに書いてよしなに修正してもらった。
+ここからは公式のサンプルではなく、Claudeに書いてもらい、よしなに修正してもらった。
 
 ```rust
 #[derive(serde::Deserialize, schemars::JsonSchema)]
