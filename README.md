@@ -46,6 +46,7 @@ This creates `src/content/posts/<dirname>/index.md` as a draft. Put images next 
 | `published` | Required, `YYYY-MM-DD`. Posts with a future date stay hidden until that day (JST) |
 | `updated` | Last updated date |
 | `description`, `image`, `tags`, `category`, `lang` | Optional metadata |
+| `bsky` | URL of the announcement post on Bluesky. Its likes and replies are shown below the article |
 | `draft` | `true` excludes the post from production builds |
 | `pinned` | `true` keeps the post at the top of the list |
 | `hidden` | `true` keeps the post out of lists, search and feeds, but reachable by URL |

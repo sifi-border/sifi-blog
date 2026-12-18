@@ -1,19 +1,15 @@
 ---
-/**
- * 記事の frontmatter `bsky`（Bluesky ポストの URL）がある場合だけ描画する。
- * 中身は BlueskyReactions（client:visible でビューポートに入ってから API を叩く）。
- */
+/** frontmatter に `bsky` がある記事だけ描画し、画面に入ってから API を呼ぶ。 */
 import AccentBar from "@components/atoms/display/AccentBar.svelte";
 import Card from "@components/atoms/display/Card.svelte";
 import BlueskyReactions from "./BlueskyReactions.svelte";
 
 interface Props {
 	url?: string;
-	lang?: string;
 	class?: string;
 }
 
-const { url, lang = "ja", class: className } = Astro.props;
+const { url, class: className } = Astro.props;
 if (!url) return null;
 ---
 
@@ -29,6 +25,6 @@ if (!url) return null;
 				Bluesky
 			</h2>
 		</div>
-		<BlueskyReactions client:visible url={url} lang={lang} />
+		<BlueskyReactions client:visible url={url} />
 	</Card>
 </section>
