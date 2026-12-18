@@ -3,10 +3,22 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
 
+// YYYY-MM-DD in Asia/Tokyo ("sv-SE" formats dates as ISO)
+const toJstDate = (d: Date) =>
+	new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(d);
+
+// In production builds, hide drafts and posts dated after today (JST).
+// A post with a future date goes live on the first build on or after that day.
+function isVisiblePost(data: CollectionEntry<"posts">["data"]) {
+	if (!import.meta.env.PROD) return true;
+	if (data.draft === true) return false;
+	return toJstDate(data.published) <= toJstDate(new Date());
+}
+
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isVisiblePost(data);
 	});
 
 	const sorted = allBlogPosts.sort((a, b) => {
@@ -53,7 +65,7 @@ export type Tag = {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isVisiblePost(data);
 	});
 
 	const countMap: { [key: string]: number } = {};
@@ -80,7 +92,7 @@ export type Category = {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return isVisiblePost(data);
 	});
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {

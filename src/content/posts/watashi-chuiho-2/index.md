@@ -5,7 +5,7 @@ description: 'claudeを用いて わたし注意報 のclap動画を作成'
 image: ''
 tags: [≒JOY, music]
 category: 'tech'
-draft: true
+draft: false
 lang: 'ja'
 ---
 
