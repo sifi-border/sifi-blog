@@ -16,6 +16,8 @@ todo: insert preview
 
 ### Setup
 
+Requires Node.js 26.13+ (see `.nvmrc`) and pnpm 11.
+
 ```bash
 pnpm install
 ```
@@ -31,10 +33,22 @@ Server runs at `http://localhost:4321`.
 ### Create a new post
 
 ```bash
-pnpm new-post <filename>
+pnpm new-post <dirname>
 ```
 
-New posts are created in `src/content/posts/`.
+This creates `src/content/posts/<dirname>/index.md` as a draft. Put images next to it.
+
+### Post frontmatter
+
+| Field | Description |
+| --- | --- |
+| `title` | Required |
+| `published` | Required, `YYYY-MM-DD`. Posts with a future date stay hidden until that day (JST) |
+| `updated` | Last updated date |
+| `description`, `image`, `tags`, `category`, `lang` | Optional metadata |
+| `draft` | `true` excludes the post from production builds |
+| `pinned` | `true` keeps the post at the top of the list |
+| `hidden` | `true` keeps the post out of lists, search and feeds, but reachable by URL |
 
 ### Build
 
@@ -44,8 +58,20 @@ pnpm build
 
 ## ⚙️ Configuration
 
-Customize the site by modifying `src/config.ts`.
+Settings live in `src/config/`:
+
+| File | Purpose |
+| --- | --- |
+| `siteConfig.ts` | Title, URL, language, time zone, theme color, banner |
+| `profileConfig.ts` | Avatar, bio, social links |
+| `navBarConfig.ts` | Navigation menu |
+| `sidebarConfig.ts` | Sidebar layout and widgets |
+| `postListConfig.ts` | Posts per page, list/grid layout |
+| `articleConfig.ts` | Related posts, sharing, update notice |
+| `fontConfig.ts` | Fonts (the Japanese font stack is in `src/styles/font-faces.css`) |
+
+Unused theme features (anime, music, albums, etc.) are turned off with `enable: false` in their own config files.
 
 ## 📄 Credits
 
-This site is built using the [Fuwari](https://github.com/saicaca/fuwari) template.
+This site is built using the [Shirone](https://github.com/LyraVoid/Shirone) theme (v2.0.5), which is based on [Fuwari](https://github.com/saicaca/fuwari).
