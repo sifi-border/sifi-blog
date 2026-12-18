@@ -1,9 +1,12 @@
+@reference "tailwindcss";
+
 /* Page transition animations with Swup */
 html.is-changing .transition-swup-fade {
-    @apply transition-all duration-200
+    transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 html.is-animating .transition-swup-fade {
-    @apply opacity-0 translate-y-4
+    opacity: 0;
+    transform: translateY(1rem);
 }
 
 /* Fade-in animations for components */
@@ -30,6 +33,9 @@ html.is-animating .transition-swup-fade {
 #sidebar {
     animation-delay: 100ms
 }
+#sidebar-secondary {
+    animation-delay: 100ms
+}
 #swup-container {
     outline: none;
 }
@@ -39,15 +45,20 @@ html.is-animating .transition-swup-fade {
 .footer {
     animation-delay: 250ms;
 }
-#banner-credit {
-    animation-delay: 400ms;
-}
 
-/* Post content */
-#post-container :nth-child(1) { animation-delay: calc(var(--content-delay) + 0ms) }
-#post-container :nth-child(2) { animation-delay: calc(var(--content-delay) + 50ms) }
-#post-container :nth-child(3) { animation-delay: calc(var(--content-delay) + 100ms) }
-#post-container :nth-child(4) { animation-delay: calc(var(--content-delay) + 175ms) }
-#post-container :nth-child(5) { animation-delay: calc(var(--content-delay) + 250ms) }
-#post-container :nth-child(6) { animation-delay: calc(var(--content-delay) + 325ms) }
+/* Post content
+ *
+ * The staggered entry delays this used to set are gone. They were scoped to
+ * `#post-container`, which no longer exists in `src/`, so the rules matched
+ * nothing and article sections animated with the base delay instead.
+ *
+ * Re-anchoring them is not a drop-in fix. `:nth-child()` only reaches direct
+ * children, and of the 11 `.onload-animation` elements inside
+ * `#content-wrapper` only 2 are direct children — the rest sit deeper, so a
+ * re-anchored selector would apply to a different, much smaller set than the
+ * one originally intended, and `#content-wrapper` already sets its own
+ * `animation-delay`, making the first step ambiguous.
+ *
+ * Restoring the stagger means picking the intended element list explicitly
+ * rather than by nth-child. */
 
