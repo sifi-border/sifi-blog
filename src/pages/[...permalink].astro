@@ -13,6 +13,7 @@ import SeriesCard from "@components/molecules/SeriesCard.astro";
 import ArticleDiscovery from "@components/organisms/ArticleDiscovery.astro";
 import ArticleShare from "@components/organisms/ArticleShare.svelte";
 import CommentSection from "@components/organisms/comment/CommentSection.astro";
+import BlueskySection from "@components/organisms/comment/BlueskySection.astro";
 import EncryptedContent from "@components/organisms/EncryptedContent.astro";
 import UmamiStats from "@components/organisms/UmamiStats.astro";
 import I18nKey from "@i18n/i18nKey";
@@ -382,6 +383,12 @@ const jsonLd = {
 
 		</Card>
     </div>
+
+    <BlueskySection
+        url={entry.data.bsky}
+        lang={entry.data.lang || siteConfig.lang}
+        class="onload-animation"
+    />
 
     <CommentSection
         context={{
