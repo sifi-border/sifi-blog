@@ -18,14 +18,21 @@ todo: insert preview
 
 Requires Node.js 26.13+ (see `.nvmrc`) and pnpm 11.
 
+Posts, the about page and site settings live in the private repo [sifi-border/sifi-blog-content](https://github.com/sifi-border/sifi-blog-content) (Shirone content separation). Clone it next to this repo and point the build at it:
+
 ```bash
+git clone https://github.com/sifi-border/sifi-blog-content ../sifi-blog-content
+echo 'CONTENT_DIR=../sifi-blog-content' >> .env
 pnpm install
 ```
+
+Without `CONTENT_DIR`, `pnpm build` clones the content repo from GitHub (`shirone.content.json`).
 
 ### Start the dev server
 
 ```bash
 pnpm dev
+pnpm content:watch   # in a second terminal: copies edits in ../sifi-blog-content as you save
 ```
 
 Server runs at `http://localhost:4321`.
@@ -36,7 +43,7 @@ Server runs at `http://localhost:4321`.
 pnpm new-post <dirname>
 ```
 
-This creates `src/content/posts/<dirname>/index.md` as a draft. Put images next to it.
+This creates `content/posts/<dirname>/index.md` as a draft in the content repo (`CONTENT_DIR`). Put images next to it. Pushing the content repo's `main` rebuilds the site.
 
 ### Post frontmatter
 

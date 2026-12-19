@@ -23,7 +23,10 @@ Usage: npm run new-post -- <dirname>`)
 // Each post is a directory: <name>/index.md (images go next to it)
 const fileName = path.join(args[0], "index.md")
 
-const targetDir = "./src/content/posts/"
+// Posts live in the content repo (CONTENT_DIR, e.g. ../sifi-blog-content)
+const targetDir = process.env.CONTENT_DIR
+  ? path.join(process.env.CONTENT_DIR, "content/posts")
+  : "./src/content/posts/"
 const fullPath = path.join(targetDir, fileName)
 
 if (fs.existsSync(fullPath)) {

@@ -38,9 +38,18 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Check
+        # Needs the posts from the private content repo (see the build job).
         env:
-          SHIRONE_CONTENT_SYNC: "0"
-        run: pnpm astro check
+          CONTENT_REPO_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          if [ -z "$CONTENT_REPO_TOKEN" ]; then
+            echo "::notice::CONTENT_REPO_TOKEN is not set, skipping (posts are in a private repo)"
+            exit 0
+          fi
+          export CONTENT_REPO_URL="https://x-access-token:${CONTENT_REPO_TOKEN}@github.com/sifi-border/sifi-blog-content.git"
+          pnpm content:sync
+          pnpm astro check
 
   build:
     strategy:
@@ -66,17 +75,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Build
-        # Posts live in the private repo sifi-border/sifi-blog-content.
-        # With the CONTENT_REPO_TOKEN secret (fine-grained, Contents: read on that
-        # repo) the build uses the real posts; without it (e.g. forks), it builds
-        # the theme with its sample content.
+        # Posts live in the private repo sifi-border/sifi-blog-content and are
+        # cloned at build time. CONTENT_REPO_TOKEN is a fine-grained token with
+        # Contents: read on that repo only. Without it (e.g. PRs from forks)
+        # there is nothing to build, so the step is skipped.
         env:
           CONTENT_REPO_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          if [ -n "$CONTENT_REPO_TOKEN" ]; then
-            export CONTENT_REPO_URL="https://x-access-token:${CONTENT_REPO_TOKEN}@github.com/sifi-border/sifi-blog-content.git"
-          else
-            export SHIRONE_CONTENT_SYNC=0
+          if [ -z "$CONTENT_REPO_TOKEN" ]; then
+            echo "::notice::CONTENT_REPO_TOKEN is not set, skipping (posts are in a private repo)"
+            exit 0
           fi
+          export CONTENT_REPO_URL="https://x-access-token:${CONTENT_REPO_TOKEN}@github.com/sifi-border/sifi-blog-content.git"
           pnpm build
