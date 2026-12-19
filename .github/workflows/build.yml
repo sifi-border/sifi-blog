@@ -38,6 +38,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Check
+        env:
+          SHIRONE_CONTENT_SYNC: "0"
         run: pnpm astro check
 
   build:
@@ -64,4 +66,17 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run Astro Build
-        run: pnpm build
+        # Posts live in the private repo sifi-border/sifi-blog-content.
+        # With the CONTENT_REPO_TOKEN secret (fine-grained, Contents: read on that
+        # repo) the build uses the real posts; without it (e.g. forks), it builds
+        # the theme with its sample content.
+        env:
+          CONTENT_REPO_TOKEN: ${{ secrets.CONTENT_REPO_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          if [ -n "$CONTENT_REPO_TOKEN" ]; then
+            export CONTENT_REPO_URL="https://x-access-token:${CONTENT_REPO_TOKEN}@github.com/sifi-border/sifi-blog-content.git"
+          else
+            export SHIRONE_CONTENT_SYNC=0
+          fi
+          pnpm build
