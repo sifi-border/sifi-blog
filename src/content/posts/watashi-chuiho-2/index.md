@@ -6,6 +6,8 @@ image: ''
 tags: [≒JOY, music]
 category: 'tech'
 draft: false
+series: 'watashi-chuiho'
+seriesOrder: 2
 lang: 'ja'
 ---
 

@@ -2,7 +2,7 @@ name: Daily Rebuild
 
 # Just after midnight JST, rebuild the site only if a non-draft post is
 # dated today, so posts with a future `published` date go live on their
-# day (see isVisiblePost in src/utils/content-utils.ts) without spending
+# day (see getRawSortedPosts in src/utils/content-utils.ts) without spending
 # a Netlify deploy every day. A manual run always triggers the build.
 on:
   schedule:

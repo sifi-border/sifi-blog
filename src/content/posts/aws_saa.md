@@ -7,6 +7,7 @@ tags: [AWS]
 category: 'tech'
 draft: false 
 lang: 'ja'
+bsky: 'https://bsky.app/profile/sifi-border.net/post/3n3mez22agc2k'
 ---
 
 # はじめに
